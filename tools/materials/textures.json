@@ -1,0 +1,100 @@
+{
+ "generator": "tools/bake-materials.cjs",
+ "materialMaker": {
+  "version": "1.8",
+  "godot": "4.7.2.stable.official.ed1daf0bf"
+ },
+ "size": 512,
+ "materials": {
+  "seabed_sand": {
+   "files": {
+    "alb": "seabed_sand_alb.webp",
+    "nrm": "seabed_sand_nrm.webp"
+   },
+   "bytes": 118056,
+   "seam": 0.89,
+   "roughness": 0.882,
+   "metallic": 0,
+   "albedo": [
+    0.663,
+    0.586,
+    0.42
+   ]
+  },
+  "wet_basalt": {
+   "files": {
+    "alb": "wet_basalt_alb.webp",
+    "nrm": "wet_basalt_nrm.webp"
+   },
+   "bytes": 147506,
+   "seam": 0.83,
+   "roughness": 0.564,
+   "metallic": 0,
+   "albedo": [
+    0.072,
+    0.08,
+    0.096
+   ]
+  },
+  "coral_limestone": {
+   "files": {
+    "alb": "coral_limestone_alb.webp",
+    "nrm": "coral_limestone_nrm.webp"
+   },
+   "bytes": 111136,
+   "seam": 0.92,
+   "roughness": 0.806,
+   "metallic": 0,
+   "albedo": [
+    0.788,
+    0.709,
+    0.612
+   ]
+  },
+  "ship_hull_wood": {
+   "files": {
+    "alb": "ship_hull_wood_alb.webp",
+    "nrm": "ship_hull_wood_nrm.webp"
+   },
+   "bytes": 50410,
+   "seam": 0.54,
+   "roughness": 0.842,
+   "metallic": 0,
+   "albedo": [
+    0.368,
+    0.31,
+    0.263
+   ]
+  },
+  "rusted_iron": {
+   "files": {
+    "alb": "rusted_iron_alb.webp",
+    "nrm": "rusted_iron_nrm.webp"
+   },
+   "bytes": 224952,
+   "seam": 0.93,
+   "roughness": 0.353,
+   "metallic": 0.843,
+   "albedo": [
+    0.357,
+    0.157,
+    0.065
+   ]
+  },
+  "caustics": {
+   "files": {
+    "alb": "caustics_alb.webp"
+   },
+   "bytes": 41024,
+   "seam": 0.48,
+   "roughness": 1,
+   "metallic": 0,
+   "albedo": [
+    0.264,
+    0.286,
+    0.295
+   ]
+  }
+ },
+ "totalBytes": 693084
+}

@@ -1,0 +1,265 @@
+{
+ "connections": [
+  {
+   "from": "ripples",
+   "from_port": 0,
+   "to": "warp_0",
+   "to_port": 0
+  },
+  {
+   "from": "perlin_big",
+   "from_port": 0,
+   "to": "warp_0",
+   "to_port": 1
+  },
+  {
+   "from": "warp_0",
+   "from_port": 0,
+   "to": "height",
+   "to_port": 0
+  },
+  {
+   "from": "perlin_grain",
+   "from_port": 0,
+   "to": "height",
+   "to_port": 1
+  },
+  {
+   "from": "height",
+   "from_port": 0,
+   "to": "albedo",
+   "to_port": 0
+  },
+  {
+   "from": "albedo",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "perlin_grain",
+   "from_port": 0,
+   "to": "rough",
+   "to_port": 0
+  },
+  {
+   "from": "rough",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "height",
+   "from_port": 0,
+   "to": "normal_map_0",
+   "to_port": 0
+  },
+  {
+   "from": "normal_map_0",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "height",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 6
+  },
+  {
+   "from": "metal0",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 1
+  }
+ ],
+ "label": "seabed_sand",
+ "name": "seabed_sand",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "perlin_big",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "scale_x": 4,
+    "scale_y": 4,
+    "iterations": 4,
+    "persistence": 0.55
+   },
+   "type": "perlin"
+  },
+  {
+   "name": "perlin_grain",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "scale_x": 32,
+    "scale_y": 32,
+    "iterations": 3,
+    "persistence": 0.6
+   },
+   "type": "perlin"
+  },
+  {
+   "name": "ripples",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "mix": 0,
+    "x_wave": 4,
+    "x_scale": 1,
+    "y_wave": 0,
+    "y_scale": 14
+   },
+   "type": "pattern"
+  },
+  {
+   "name": "warp_0",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "mode": 0,
+    "amount": 0.09,
+    "eps": 0.06
+   },
+   "type": "warp"
+  },
+  {
+   "name": "height",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "blend_type": 0,
+    "amount": 0.38
+   },
+   "type": "blend"
+  },
+  {
+   "name": "albedo",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "a": 1,
+       "b": 0.31,
+       "g": 0.45,
+       "pos": 0,
+       "r": 0.52
+      },
+      {
+       "a": 1,
+       "b": 0.43,
+       "g": 0.6,
+       "pos": 0.55,
+       "r": 0.68
+      },
+      {
+       "a": 1,
+       "b": 0.57,
+       "g": 0.75,
+       "pos": 1,
+       "r": 0.82
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "rough",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "a": 1,
+       "b": 0.82,
+       "g": 0.82,
+       "pos": 0,
+       "r": 0.82
+      },
+      {
+       "a": 1,
+       "b": 0.95,
+       "g": 0.95,
+       "pos": 1,
+       "r": 0.95
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "normal_map_0",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "param0": 9,
+    "param1": 1.1,
+    "param2": 0,
+    "param4": 1
+   },
+   "type": "normal_map"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 900,
+    "y": 240
+   },
+   "parameters": {
+    "ao_light_affect": 1,
+    "depth_scale": 0.35,
+    "emission_energy": 1,
+    "metallic": 1,
+    "normal_scale": 1,
+    "resolution": 1,
+    "roughness": 1,
+    "size": 9,
+    "subsurf_scatter_strength": 0
+   },
+   "type": "material"
+  },
+  {
+   "name": "metal0",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "color": 0
+   },
+   "type": "uniform_greyscale"
+  }
+ ],
+ "parameters": {},
+ "type": "graph"
+}

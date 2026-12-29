@@ -1,0 +1,319 @@
+{
+ "connections": [
+  {
+   "from": "vor_a",
+   "from_port": 1,
+   "to": "warp_a",
+   "to_port": 0
+  },
+  {
+   "from": "perlin_w",
+   "from_port": 0,
+   "to": "warp_a",
+   "to_port": 1
+  },
+  {
+   "from": "vor_b",
+   "from_port": 1,
+   "to": "warp_b",
+   "to_port": 0
+  },
+  {
+   "from": "perlin_w",
+   "from_port": 0,
+   "to": "warp_b",
+   "to_port": 1
+  },
+  {
+   "from": "warp_a",
+   "from_port": 0,
+   "to": "lines_a",
+   "to_port": 0
+  },
+  {
+   "from": "warp_b",
+   "from_port": 0,
+   "to": "lines_b",
+   "to_port": 0
+  },
+  {
+   "from": "lines_a",
+   "from_port": 0,
+   "to": "sum",
+   "to_port": 0
+  },
+  {
+   "from": "lines_b",
+   "from_port": 0,
+   "to": "sum",
+   "to_port": 1
+  },
+  {
+   "from": "sum",
+   "from_port": 0,
+   "to": "final",
+   "to_port": 0
+  },
+  {
+   "from": "final",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "metal0",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 1
+  }
+ ],
+ "label": "caustics",
+ "name": "caustics",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "vor_a",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "scale_x": 6,
+    "scale_y": 6,
+    "stretch_x": 1,
+    "stretch_y": 1,
+    "intensity": 1,
+    "randomness": 1
+   },
+   "type": "voronoi"
+  },
+  {
+   "name": "vor_b",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "scale_x": 9,
+    "scale_y": 9,
+    "stretch_x": 1,
+    "stretch_y": 1,
+    "intensity": 1,
+    "randomness": 1
+   },
+   "type": "voronoi"
+  },
+  {
+   "name": "perlin_w",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "scale_x": 3,
+    "scale_y": 3,
+    "iterations": 3,
+    "persistence": 0.5
+   },
+   "type": "perlin"
+  },
+  {
+   "name": "warp_a",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "mode": 0,
+    "amount": 0.2,
+    "eps": 0.05
+   },
+   "type": "warp"
+  },
+  {
+   "name": "warp_b",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "mode": 0,
+    "amount": 0.15,
+    "eps": 0.05
+   },
+   "type": "warp"
+  },
+  {
+   "name": "lines_a",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "a": 1,
+       "b": 1,
+       "g": 1,
+       "pos": 0,
+       "r": 1
+      },
+      {
+       "a": 1,
+       "b": 0.8,
+       "g": 0.8,
+       "pos": 0.025,
+       "r": 0.8
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "g": 0,
+       "pos": 0.11,
+       "r": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "g": 0,
+       "pos": 1,
+       "r": 0
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "lines_b",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "a": 1,
+       "b": 1,
+       "g": 1,
+       "pos": 0,
+       "r": 1
+      },
+      {
+       "a": 1,
+       "b": 0.8,
+       "g": 0.8,
+       "pos": 0.02,
+       "r": 0.8
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "g": 0,
+       "pos": 0.09,
+       "r": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "g": 0,
+       "pos": 1,
+       "r": 0
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "sum",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "blend_type": 12,
+    "amount": 0.7
+   },
+   "type": "blend"
+  },
+  {
+   "name": "final",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "a": 1,
+       "b": 0,
+       "g": 0,
+       "pos": 0,
+       "r": 0
+      },
+      {
+       "a": 1,
+       "b": 0.45,
+       "g": 0.42,
+       "pos": 0.5,
+       "r": 0.35
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "g": 1,
+       "pos": 1,
+       "r": 1
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 900,
+    "y": 240
+   },
+   "parameters": {
+    "ao_light_affect": 1,
+    "depth_scale": 0.5,
+    "emission_energy": 1,
+    "metallic": 0,
+    "normal_scale": 1,
+    "resolution": 1,
+    "roughness": 1,
+    "size": 9,
+    "subsurf_scatter_strength": 0
+   },
+   "type": "material"
+  },
+  {
+   "name": "metal0",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "color": 0
+   },
+   "type": "uniform_greyscale"
+  }
+ ],
+ "parameters": {},
+ "type": "graph"
+}
