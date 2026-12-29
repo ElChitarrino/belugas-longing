@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="3.1">
+<work><work-title>Returned</work-title></work>
+<identification><creator type="composer">Original score for Beluga’s Longing</creator><encoding><software>Beluga score exporter</software></encoding></identification>
+<part-list>
+<score-part id="P1"><part-name>Chord symbols</part-name></score-part>
+<score-part id="P2"><part-name>Strings</part-name><part-abbreviation>String</part-abbreviation></score-part>
+<score-part id="P3"><part-name>Voice</part-name><part-abbreviation>Solo s</part-abbreviation></score-part>
+<score-part id="P4"><part-name>Whale</part-name><part-abbreviation>Whale</part-abbreviation></score-part>
+<score-part id="P5"><part-name>Timpani</part-name><part-abbreviation>Timpan</part-abbreviation></score-part>
+</part-list>
+<part id="P1">
+ <measure number="1">
+  <attributes><divisions>4</divisions><key><fifths>-1</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+  <harmony><root><root-step>D</root-step></root><kind text="m">minor</kind></harmony>
+  <note><rest/><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+ <measure number="2">
+  <harmony><root><root-step>B</root-step><root-alter>-1</root-alter></root><kind text="maj7">major-seventh</kind></harmony>
+  <note><rest/><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+ <measure number="3">
+  <harmony><root><root-step>G</root-step></root><kind text="m7">minor-seventh</kind></harmony>
+  <note><rest/><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+ <measure number="4">
+  <harmony><root><root-step>D</root-step></root><kind text="m">minor</kind></harmony>
+  <note><rest/><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+</part>
+<part id="P2">
+ <measure number="1">
+  <attributes><divisions>4</divisions><key><fifths>-1</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+  <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>48</per-minute></metronome></direction-type><sound tempo="48"/></direction>
+  <note><pitch><step>D</step><octave>3</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>A</step><octave>3</octave></pitch><duration>16</duration><voice>2</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>F</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><voice>3</voice><type>whole</type><notations><tied type="start"/></notations></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><tie type="start"/><voice>4</voice><type>whole</type><notations><tied type="start"/></notations></note>
+ </measure>
+ <measure number="2">
+  <note><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>16</duration><voice>2</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>F</step><octave>4</octave></pitch><duration>16</duration><tie type="stop"/><voice>3</voice><type>whole</type><notations><tied type="stop"/></notations></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><tie type="stop"/><voice>4</voice><type>whole</type><notations><tied type="stop"/></notations></note>
+ </measure>
+ <measure number="3">
+  <note><pitch><step>G</step><octave>2</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>16</duration><voice>2</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>F</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><voice>3</voice><type>whole</type><notations><tied type="start"/></notations></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><tie type="start"/><voice>4</voice><type>whole</type><notations><tied type="start"/></notations></note>
+ </measure>
+ <measure number="4">
+  <note><pitch><step>D</step><octave>3</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>A</step><octave>3</octave></pitch><duration>16</duration><voice>2</voice><type>whole</type></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>F</step><octave>4</octave></pitch><duration>16</duration><tie type="stop"/><voice>3</voice><type>whole</type><notations><tied type="stop"/></notations></note>
+  <backup><duration>16</duration></backup>
+  <note><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><tie type="stop"/><voice>4</voice><type>whole</type><notations><tied type="stop"/></notations></note>
+ </measure>
+</part>
+<part id="P3">
+ <measure number="1">
+  <attributes><divisions>4</divisions><key><fifths>-1</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+  <note><pitch><step>A</step><octave>5</octave></pitch><duration>8</duration><voice>1</voice><type>half</type></note>
+  <note><pitch><step>F</step><octave>5</octave></pitch><duration>8</duration><voice>1</voice><type>half</type></note>
+ </measure>
+ <measure number="2">
+  <note><pitch><step>D</step><octave>5</octave></pitch><duration>12</duration><voice>1</voice><type>half</type><dot/></note>
+  <note><rest/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+ </measure>
+ <measure number="3">
+  <note><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>8</duration><voice>1</voice><type>half</type></note>
+  <note><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><voice>1</voice><type>half</type></note>
+ </measure>
+ <measure number="4">
+  <note><pitch><step>D</step><octave>4</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+</part>
+<part id="P4">
+ <measure number="1">
+  <attributes><divisions>4</divisions><key><fifths>-1</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+  <note><rest measure="yes"/><duration>16</duration><voice>1</voice></note>
+ </measure>
+ <measure number="2">
+  <note><pitch><step>D</step><octave>4</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+ <measure number="3">
+  <note><rest measure="yes"/><duration>16</duration><voice>1</voice></note>
+ </measure>
+ <measure number="4">
+  <note><pitch><step>A</step><octave>3</octave></pitch><duration>16</duration><voice>1</voice><type>whole</type></note>
+ </measure>
+</part>
+<part id="P5">
+ <measure number="1">
+  <attributes><divisions>4</divisions><key><fifths>-1</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line></clef></attributes>
+  <note><pitch><step>D</step><octave>2</octave></pitch><duration>12</duration><voice>1</voice><type>half</type><dot/></note>
+  <note><rest/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+ </measure>
+ <measure number="2">
+  <note><rest measure="yes"/><duration>16</duration><voice>1</voice></note>
+ </measure>
+ <measure number="3">
+  <note><pitch><step>C</step><octave>2</octave></pitch><duration>12</duration><voice>1</voice><type>half</type><dot/></note>
+  <note><rest/><duration>4</duration><voice>1</voice><type>quarter</type></note>
+ </measure>
+ <measure number="4">
+  <note><rest measure="yes"/><duration>16</duration><voice>1</voice></note>
+ </measure>
+</part>
+</score-partwise>
