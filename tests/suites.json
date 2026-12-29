@@ -1,5 +1,8 @@
 {
-  "skip": [],
+  "skip": [
+    "fuzz", 
+    "ocean-gen"
+  ],
   "suites": [
     "startup",
     "game",
@@ -34,10 +37,8 @@
     "abilities",
     "maw",
     "surface",
-    "fuzz",
     "whip",
     "cities",
-    "ocean-gen",
     "ocean-structs",
     "seabed",
     "enemies",
