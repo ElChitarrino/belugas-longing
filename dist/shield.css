@@ -1,0 +1,36 @@
+/* Shield bar, guard tag, DANGER strip and compass threat ticks (shield.js). Loads after instruments.css. */
+#hud #shieldBar{box-sizing:border-box;position:relative;width:100%;height:5px;margin:6px 0 4px;border:1px solid #2f7c8c;border-radius:3px;background:#06202a;overflow:hidden;box-shadow:inset 0 1px 2px #000a}
+#shieldBar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#7fe3f5,#effdff);box-shadow:0 0 6px #aaf2ff99;transition:width .18s linear}
+/* Segments: one notch per shield point (the --seg width is set from the maximum). */
+#shieldBar::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--seg,25%) - 1px),#06141cdd calc(var(--seg,25%) - 1px),#06141cdd var(--seg,25%))}
+#shieldBar[data-state=low] i{background:linear-gradient(90deg,#5aa8b8,#a9dfe9);box-shadow:none}
+#shieldBar[data-state=broken]{border-color:#556a72}
+#shieldBar[data-state=broken] i{background:#5d737a;box-shadow:none;opacity:.5}
+#shieldBar[data-guard=true]{border-color:#e5fdff;box-shadow:0 0 8px 1px #9eeeffaa,inset 0 1px 2px #000a}
+#shieldBar[data-hit=true]{border-color:#ffffff}
+body.quiet #hud #shieldBar{margin:4px 0 3px}
+.hc #hud #shieldBar{border-color:#fff}
+#hud #guardTag{padding:2px 9px;font:700 11px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#e9fdff;background:#0a2c3be6;border:1px solid #9eeeff;border-radius:3px}
+#hud #guardTag[hidden]{display:none}
+/* DANGER strip: centred under the compass, blinking while an attack is under 0.6 s from landing. */
+#dangerStrip{position:fixed;left:50%;top:calc(13vh + 26px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:5px 16px 5px 8px;border:1px solid #ff6a5c;border-radius:5px;background:linear-gradient(180deg,#4a0a0eee,#2a060af2);color:#ffe3dc;font:800 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;pointer-events:none;box-shadow:0 0 14px 2px #ff2a2299}
+#dangerStrip[hidden]{display:none}
+#dangerStrip i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ff3b30;color:#2a0805;font:900 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0}
+#dangerStrip[data-beat="1"]{opacity:.35;box-shadow:none}
+#dangerStrip[data-calm=true]{box-shadow:none}
+#dangerStrip[data-calm=true][data-beat="1"]{opacity:.7}
+.hc #dangerStrip{background:#000;border-color:#fff;color:#fff}
+body.quiet #dangerStrip{letter-spacing:.1em;font-size:12px}
+/* Compass ticks: one small bar on the heading tape per threat bearing. */
+#tapeThreats{position:absolute;left:50%;top:0;width:0;height:100%;pointer-events:none}
+#tapeThreats .tk{position:absolute;left:-1px;bottom:1px;width:3px;height:12px;border-radius:1px;background:#ffd35c;box-shadow:0 0 4px #000a}
+#tapeThreats .tk.alert{background:#ff9a3c}
+#tapeThreats .tk.elite{background:#b98cff}
+#tapeThreats .tk.boss{background:#ff3b30;width:4px;height:15px}
+#tapeThreats .tk.attack{background:#ff2a22;animation:tapeBlink .25s steps(2,start) infinite}
+#tapeThreats .tk.edge{opacity:.7;height:8px}
+#tapeThreats[data-calm=true] .tk.attack{animation:tapeBlinkSlow 1s ease-in-out infinite}
+@keyframes tapeBlink{50%{opacity:.2}}
+@keyframes tapeBlinkSlow{50%{opacity:.55}}
+.hc #tapeThreats .tk{outline:1px solid #fff}
+@media(prefers-reduced-motion:reduce){#tapeThreats .tk.attack{animation:tapeBlinkSlow 1s ease-in-out infinite}}

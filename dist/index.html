@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Sola defends the smallest creatures in a drowned district ruled by predators."><title>Beluga’s Longing</title>
+<link rel="icon" href="fluke.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="preload" as="image" href="cover.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-600-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-400-normal.woff2" crossorigin>
+<style>
+#boot{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;align-content:center;gap:0;background:radial-gradient(ellipse at 50% 42%,#0c3a4a 0%,#06222e 48%,#030f16 100%);color:#f6e8c4;font-family:'Cormorant Garamond',Georgia,serif;transition:opacity .7s ease,visibility .7s;text-align:center}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#boot img{width:64px;height:auto;filter:drop-shadow(0 0 18px #91e6d780);animation:bootBob 3.2s ease-in-out infinite}
+#boot h2{margin:18px 0 4px;font-weight:400;font-size:clamp(28px,5vw,46px);letter-spacing:.02em}
+#boot h2 em{color:#e7cd96}
+#boot .rail{width:min(260px,64vw);height:2px;margin-top:22px;background:#997e5238;overflow:hidden;border-radius:2px}
+#boot .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#997e52,#ffe0a2);box-shadow:0 0 10px #ffe0a299;transition:width .45s ease}
+#boot p{margin:12px 0 0;font:13px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#9fc7c0;min-height:1.3em}
+#boot .tip{max-width:min(420px,84vw);margin-top:26px;font:italic 15px/1.45 'Cormorant Garamond',Georgia,serif;text-transform:none;letter-spacing:0;color:#bfae86}
+@keyframes bootBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){#boot img{animation:none}#boot,#boot .rail i{transition:none}}
+#loadGate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;align-content:center;gap:0;background:radial-gradient(ellipse at 50% 42%,#0c3a4a 0%,#06222e 48%,#030f16 100%);color:#f6e8c4;font-family:'Cormorant Garamond',Georgia,serif;transition:opacity .7s ease,visibility .7s;text-align:center}
+#loadGate img{width:64px;height:auto;filter:drop-shadow(0 0 18px #91e6d780);animation:bootBob 3.2s ease-in-out infinite}
+#loadGate h2{margin:18px 0 4px;font-weight:400;font-size:clamp(28px,5vw,46px);letter-spacing:.02em}
+#loadGate h2 em{color:#e7cd96}
+#loadGate .rail{width:min(260px,64vw);height:2px;margin-top:22px;background:#997e5238;overflow:hidden;border-radius:2px}
+#loadGate .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,#997e52,#ffe0a2);box-shadow:0 0 10px #ffe0a299;transition:width .45s ease}
+#loadGate p{margin:12px 0 0;font:13px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#9fc7c0;min-height:1.3em}
+#loadGate[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#loadGate img{animation:none}#loadGate,#loadGate .rail i{transition:none}}
+</style>
+<script>
+// Loading overlay. It is painted from this inline markup while the blocking
+// game scripts download, then released once the scripts have run, the cover is
+// decoded, the Sola model has settled and a frame has been drawn.
+window.__lang=(function(){
+ try{var s=JSON.parse(localStorage.getItem('beluga-settings'));if(s&&s.language)return s.language==='de'?'de':'en';}catch(e){}
+ return /^de\b/i.test(navigator.language||'')?'de':'en';
+})();
+window.__boot=(function(){
+ var de=window.__lang==='de';
+ var need={scripts:false,cover:false,model:false,frame:false},weight={scripts:.5,cover:.15,model:.25,frame:.1},finished=false,labels=de?{scripts:'Das Tief wird vorbereitet',cover:'Seekarten werden entrollt',model:'Sola erwacht',frame:'Auftauchen'}:{scripts:'Preparing the deep',cover:'Unfurling the charts',model:'Waking Sola',frame:'Surfacing'};
+ function el(id){return document.getElementById(id)}
+ function render(){
+  var pct=0,next=null;
+  for(var k in need){if(need[k])pct+=weight[k];else if(!next)next=k}
+  var bar=el('bootBar'),text=el('bootText');
+  if(bar)bar.style.width=Math.round(pct*100)+'%';
+  if(text&&next)text.textContent=labels[next];
+ }
+ function finish(){
+  if(finished)return;finished=true;
+  var box=el('boot');if(!box)return;
+  var bar=el('bootBar');if(bar)bar.style.width='100%';
+  box.classList.add('done');box.setAttribute('aria-busy','false');
+  setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},1000);
+ }
+ function check(){render();if(need.scripts&&need.cover&&need.model&&need.frame)finish()}
+ var api={
+  mark:function(name){if(name in need&&!need[name]){need[name]=true;check()}},
+  finish:finish
+ };
+ // Never trap the player behind the overlay.
+ setTimeout(finish,15000);
+ var cover=new Image();
+ cover.onload=cover.onerror=function(){api.mark('cover')};
+ cover.src='cover.webp';
+ return api;
+})();
+</script>
+<meta name="theme-color" content="#051c28"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website"><meta property="og:title" content="Beluga’s Longing"><meta property="og:description" content="Sola defends the smallest creatures in a drowned district ruled by predators."><meta property="og:image" content="cover.webp"><meta name="twitter:card" content="summary_large_image">
+<script>
+// Report a fatal boot or runtime failure once instead of leaving a silent black screen.
+(function(){
+ var shown=false;
+ function report(message){
+  if(shown)return;shown=true;
+  function build(){
+   var box=document.createElement('div');box.setAttribute('role','alert');
+   box.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100001;max-width:min(560px,92vw);padding:14px 18px;border:1px solid #997e52;background:#051c28f2;color:#f1e3c0;font:15px/1.4 "Cormorant Garamond",Georgia,serif;box-shadow:0 8px 32px #0009;text-align:center';
+   var text=document.createElement('div');var de=window.__lang==='de';text.textContent=de?'Etwas ist schiefgelaufen. Dein Spielstand ist unverändert. Lade die Seite neu, um fortzufahren.':'Something went wrong. Your saved progress is untouched. Reload to continue.';
+   var detail=document.createElement('div');detail.textContent=String(message||'').slice(0,160);detail.style.cssText='margin-top:6px;font:12px/1.3 "Cormorant Garamond",Georgia,serif;opacity:.65';
+   var reload=document.createElement('button');reload.textContent=de?'Neu laden':'Reload';reload.style.cssText='margin:10px 8px 0 0;padding:6px 14px;background:#d6b376;color:#051c28;border:0;font:inherit;cursor:pointer';
+   reload.onclick=function(){location.reload()};
+   var dismiss=document.createElement('button');dismiss.textContent=de?'Schließen':'Dismiss';dismiss.style.cssText='margin-top:10px;padding:6px 14px;background:transparent;color:#f1e3c0;border:1px solid #997e52;font:inherit;cursor:pointer';
+   dismiss.onclick=function(){box.remove()};
+   box.appendChild(text);box.appendChild(detail);box.appendChild(reload);box.appendChild(dismiss);document.body.appendChild(box);
+  }
+  if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+ }
+ window.addEventListener('error',function(e){if(e&&e.message&&!/ResizeObserver/.test(e.message))report(e.message)});
+ window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;report(r&&r.message||r)});
+})();
+</script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:#142c34;color:#fff4d7;font:16px/1.35 'Cormorant Garamond',Georgia,serif;user-select:none}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;padding:clamp(14px,3vw,34px);display:flex;flex-flow:column;justify-content:space-between}.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.bottom{align-items:flex-end}.box{background:#142e38eb;border:1px solid #f7e4ba60;border-radius:16px;padding:11px 16px;box-shadow:0 6px 24px #13273145}.label{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.81rem;color:#ffe0a2}.health-label{display:flex;justify-content:space-between;gap:12px;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f0c4ae;margin:4px 0}.health-bar{width:180px;max-width:35vw;height:12px;overflow:hidden;border:1px solid #d5ab93;border-radius:8px;background:#31252a;box-shadow:inset 0 1px 4px #0009}.health-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a73238,#e36f58);transition:width .25s ease}.empty{color:#7a5965}.right{text-align:right}#goal{margin-top:4px}#count{color:#ffdc76;font-weight:850}#guide{max-width:380px;color:#fff4d7}kbd{font:inherit;font-weight:800;color:#ffdc76}#toast{position:absolute;top:24%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;transition:opacity .2s}#screen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#122c39dc,#122c3950 67%,#122c3930);padding:24px}#screen[hidden]{display:none}.card{width:min(100%,1000px);padding:clamp(12px,4vw,48px);text-shadow:0 3px 20px #13232a80}.tag{color:#ffe28f;letter-spacing:.2em;text-transform:uppercase;font-weight:850}.card h1{font:900 clamp(3rem,9vw,7.5rem)/.87 'Cormorant Garamond',Georgia,serif;letter-spacing:-.07em;margin:.18em 0;max-width:8ch}.card p{max-width:36ch;font-size:clamp(1rem,2vw,1.3rem)}.legend{margin-top:16px;font-size:.94rem;color:#fff1cf}.touch{display:none;position:absolute;bottom:15px;left:15px;right:15px;justify-content:space-between;align-items:end;pointer-events:none}.touch div{display:grid;grid-template-columns:repeat(3,43px);gap:4px}.touch aside{display:flex;gap:5px}@media(pointer:coarse){body.playing .touch{display:flex}body.playing .bottom{display:none}.desktop{display:none}}@media(max-height:500px){.card h1{font-size:3.3rem}.card p{margin:8px 0}.legend{margin-top:6px}}
+
+body{background:#071019}.card{width:min(100%,1080px);position:relative}.titlemark{width:63px;height:53px;display:grid;place-items:center;filter:drop-shadow(0 0 16px #91e6d767);margin-bottom:18px}.titlemark .fluke{position:relative;width:28px;height:8px;background:#a4ded2;border-radius:35% 35% 100% 100%;transform:translateY(12px)}.fluke::before,.fluke::after{content:"";position:absolute;bottom:3px;width:33px;height:17px;background:#d4ede0}.fluke::before{right:11px;border-radius:100% 15% 65% 18%;transform:rotate(26deg)}.fluke::after{left:11px;border-radius:15% 100% 18% 65%;transform:rotate(-26deg)}.titlemark::after{content:"";position:absolute;width:50px;height:50px;border:1px solid #b0ddd088;border-radius:50%;border-top-color:transparent}.card h1{color:#eef0dc;max-width:12ch;font-size:clamp(3.35rem,9vw,8.5rem);letter-spacing:-.095em;font-weight:700;text-shadow:0 2px #436964,0 6px 26px #050c17}.card h1 em{display:block;color:#a6d9cd;font-size:.81em;font-weight:400;letter-spacing:-.07em}.tag{color:#d8aa71}#screen{background:linear-gradient(90deg,#071421f2,#08152261 67%,#0613230a)}#vigor{width:132px;height:6px;border-radius:10px;background:#0a1a22;overflow:hidden;margin:7px 0 4px}#vigor i{display:block;height:100%;background:#a6d79a;border-radius:inherit}#suitLine{color:#a7d8d1;font-size:.83rem}#prompt{align-self:center;max-width:min(94vw,600px);text-align:center;visibility:hidden;margin-top:auto;margin-bottom:12px}#prompt.show{visibility:visible}#toast{white-space:normal;max-width:min(85vw,540px);text-align:center}.touch .extra{display:flex;gap:4px;margin-bottom:6px;grid-template-columns:none}.touch .extra button{padding:0 5px}@media(pointer:coarse){#prompt{margin-bottom:106px}}@media(max-height:500px){.titlemark{display:none}.card h1{font-size:3.1rem}}
+
+body{background:#08090b}.box{background:#101820ef;border-color:#93817170;border-radius:4px}#guide{max-width:440px}#airLine,#clockLine{font:700 .75rem 'Cormorant Garamond',Georgia,serif;margin-top:3px;color:#c5b3a5}#depthLine{color:#c3a59b;font:700 .75rem 'Cormorant Garamond',Georgia,serif;margin-top:3px}.label{color:#efb685}#count{color:#ffb275}#vigor i{background:#92baa2}.card h1{color:#f3e5d7;text-shadow:0 2px #773832,0 6px 26px #05080c}.card h1 em{color:#e78668}.tag{color:#f39d77;letter-spacing:.16em}.titlemark .fluke,.fluke::before,.fluke::after{background:#d66b50}.titlemark::after{border-color:#a45448;border-top-color:transparent}.titlemark{filter:drop-shadow(0 0 16px #f35e3a65)}
+
+.card h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:950;letter-spacing:-.047em;text-transform:uppercase;max-width:13ch;line-height:.91}.card h1 em{font-weight:900;font-style:normal;letter-spacing:.015em;font-size:.71em;margin-top:.06em}
+
+#chargeMeter{margin-top:7px;color:#a8edf0;font:700 .72rem 'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.07em}#chargeFill{display:block;width:132px;height:7px;margin-top:3px;accent-color:#69d5de}#chargeMeter.ready{color:#dcfff8}#chargeMeter.low{color:#ffad82}
+
+#rescues{font-size:.77rem;color:#c5b2a1;margin-top:3px}#direction{font:700 .77rem 'Cormorant Garamond',Georgia,serif;color:#c2beb0;margin-top:3px}#zone{font-size:.72rem;margin-bottom:3px}.right{max-width:min(45vw,320px)}
+
+#survey{position:absolute;left:clamp(12px,3vw,34px);top:clamp(225px,32vh,245px);padding:10px 12px;width:min(324px,85vw);z-index:2}#survey[hidden]{display:none}#surveyCanvas{height:auto;max-width:100%;margin:7px 0;background:#111c22}#surveyLegend{color:#c7cfca;font-size:.81rem}#hud .top{position:relative;z-index:3}@media(max-height:500px){#survey{top:90px;left:auto;right:12px}#surveyCanvas{max-height:120px;object-fit:contain}}
+
+.bottom{justify-content:flex-end}.hc #hud .box{background:#070c10;border-color:#fff2d5;color:#fff4de}.hc #hud .label,.hc #count{color:#ffe7ab}
+
+#world,#geometry,#optics{position:absolute;inset:0}#geometry,#optics{pointer-events:none}#geometry[hidden],#optics[hidden]{display:none}
+#hud{z-index:3}#toast,#screen,.touch{z-index:4}.card h1{font-stretch:condensed}.titlemark .fluke,.fluke::before,.fluke::after{background:linear-gradient(145deg,#eead80,#a94442)}
+
+
+#pauseGoal[hidden]{display:none}body[data-screen="pause"] #screen{background:linear-gradient(90deg,#091013f5 0%,#101817e6 48%,#101818a6 100%)}body[data-screen="pause"] .card{width:min(100%,1080px);padding:clamp(20px,4vw,48px)}body[data-screen="pause"] .titlemark{display:none}body[data-screen="pause"] .tag{font-size:.85rem}body[data-screen="pause"] .card h1{font-size:clamp(3.2rem,7vw,5.5rem);margin:.2em 0;letter-spacing:-.04em}body[data-screen="pause"] #subtitle{color:#d5d8ce;font-size:1.04rem;margin:.5rem 0 1.4rem}#pauseGoal{max-width:460px;margin:0 0 1.4rem;padding:17px 20px;background:#1a2828e8;border-left:3px solid #e6a573;border-radius:3px}#pauseGoal .label{font-size:.76rem}#pauseGoalText{font-size:1.19rem;line-height:1.35;font-weight:750;margin-top:5px;color:#fff4e5}#pauseGoalContext{font-size:.9rem;color:#c5cfc4;margin-top:6px}.actions{display:block}body[data-screen="pause"] .actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,310px)}body[data-screen="pause"] .actions button{width:100%;margin:0;text-align:center;min-height:48px}body[data-screen="pause"] .legend{margin-top:20px;max-width:430px;color:#d4d7cc} @media(max-height:600px){body[data-screen="pause"] .card{padding:10px 24px}body[data-screen="pause"] .card h1{font-size:2.5rem}body[data-screen="pause"] #pauseGoal{padding:10px 14px;margin-bottom:.6rem}body[data-screen="pause"] .actions{gap:5px}body[data-screen="pause"] .actions button{min-height:39px;padding:7px}body[data-screen="pause"] .legend{margin-top:8px}}
+#rankLine{color:#a7e7ee;font-size:.85rem;margin:.28rem 0}#powerLine{color:#fbd88c;font-size:.85rem}
+#packToggle{margin-inline-end:.45rem}
+.touch-help{display:none}
+@media(pointer:coarse){
+ .touch-help{display:block}
+ .touch{bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+ .touch #helm{width:clamp(90px,24vw,118px);height:auto;aspect-ratio:1;display:grid;place-items:center;position:relative;grid-template-columns:1fr;gap:0;touch-action:none;pointer-events:auto;border:1px solid #90cdbca3;border-radius:50%;background:radial-gradient(circle,#223f42ca 38%,#20353af0 40%,#14292bc4 70%);box-shadow:inset 0 0 0 5px #11292d80}
+ #helm span{position:absolute;top:3%;font:10px 'Cormorant Garamond',Georgia,serif;color:#b8d5c9}#helmThumb{display:block;width:40%;aspect-ratio:1;border:1px solid #b6d6cb;border-radius:50%;background:radial-gradient(circle at 38% 30%,#698f88,#334e50);pointer-events:none}
+ .swim-actions{position:relative}.touch .swim-grid,.touch #toolTray{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px}
+ .touch .swim-grid button,.touch #toolTray button{height:44px;min-width:44px;padding:0 6px;font-size:13px}
+ .touch #toolTray{position:absolute;bottom:calc(100% + 6px);right:0;grid-template-columns:repeat(4,max-content);padding:6px;border:1px solid #73928c;border-radius:10px;background:#102426f5}
+ .touch #toolTray[hidden]{display:none}
+ #hud{padding:max(9px,env(safe-area-inset-top)) 10px 10px}.top .box{min-width:0;padding:7px 9px;max-width:49%;font-size:12px}.top{gap:6px}#hud .top .label{font-size:10px}
+ #prompt{bottom:112px;margin-bottom:0;font-size:13px}
+}
+@media(pointer:coarse) and (max-height:500px){
+ #hud .top .box{font-size:11px}#hud .health-label,#clockLine,#rankLine{display:none}
+ #survey{width:220px;left:50%;right:auto;transform:translateX(-50%);top:8px;z-index:5}
+}
+#hud .top .box{border:1px solid #718a896e;border-radius:9px;background:linear-gradient(145deg,#112629ed,#09191fe8);box-shadow:0 3px 14px #06141c44}
+#hud .vitals{width:clamp(205px,23vw,300px);max-width:49%;padding:12px 14px;min-width:0}
+.vital-title,.dive-readings{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.vital-title{margin-bottom:7px}.vital-title #rankLine{margin:0;color:#a6c5c1;font-size:.73rem;font-variant-numeric:lining-nums tabular-nums}
+#hud .health-label{display:flex;margin:5px 0 3px;letter-spacing:.04em;font-size:.69rem;color:#c6d4cc}
+#healthBar,#vigor{box-sizing:border-box;width:100%;max-width:none;height:8px;margin:0;border:1px solid #72878270;border-radius:4px;background:#081318;box-shadow:none}
+#healthBar i,#vigor i{border-radius:2px}#vigor i{background:linear-gradient(90deg,#448a82,#9dddc0)}
+.dive-readings{border-top:1px solid #798e843d;margin-top:8px;padding-top:6px;color:#c2d4d0;font-size:.7rem;font-variant-numeric:lining-nums tabular-nums}
+#hud .dive-readings span{font-size:inherit;margin:0}.vitals #buddyLine,.vitals #threatLine{font-size:.77rem;line-height:1.3}
+#hud .right{max-width:min(43%,330px)}#hud #goal{font-weight:650}#hud #direction{color:#a7d7c7}
+@media(max-width:500px){#hud .vitals{padding:7px 8px}.vital-title #rankLine{font-size:.61rem}.dive-readings{gap:2px 6px}}
+#airDanger{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#a600192d 15%,#af051e69 100%)}#airDanger[hidden]{display:none}
+</style><link rel="stylesheet" href="tide.css"><style>:root{--cover-img:url(cover.webp);--mote-img:url(mote.webp)}
+/* The instrument face remains sharp at every internal rendering scale. */
+.dive-instrument,.pilot-compass,#hud #rigDial{display:none}
+@media(min-width:861px) and (min-height:540px){
+ #hud{padding:clamp(16px,2.1vw,36px)}
+ #hud .top .vitals{width:clamp(271px,22vw,330px);min-height:116px;padding:12px 14px 12px 109px;border-radius:56px 5px 5px 56px}
+ #hud .top .vitals:before,#hud .top .vitals:after,#hud .vitals #airDial{display:none}
+ #hud .dive-instrument{display:grid;place-items:center;position:absolute;left:2px;top:50%;transform:translateY(-50%);width:103px;height:103px;font-variant-numeric:lining-nums tabular-nums}
+ .dive-instrument svg{width:100%;height:100%;position:absolute;inset:0}
+ .dive-instrument strong,.dive-instrument small{position:absolute;color:#f6ead1}
+ .dive-instrument strong{font:650 17px 'Cormorant Garamond',Georgia,serif;top:33px}
+ .dive-instrument small{top:55px;letter-spacing:.07em;color:#9be0d9;font:600 11px 'Cormorant Garamond',Georgia,serif}
+ .dive-instrument[data-warning=red] #airArc{stroke:#ff8164}
+ .dive-instrument[data-warning=amber] #airArc{stroke:#f6bf66}
+ .dive-instrument:not([data-warning=normal]) small:before{content:'⚠ ';color:#ffb987}
+ #hud .vital-title,#hud .health-label{margin:0;gap:6px;flex-wrap:wrap}
+ #hud .vital-title #rankLine{font:550 10px 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em}
+ #hud .vitals .dive-readings{margin:3px 0 0;padding:0;display:flex;flex-flow:row wrap;gap:2px 8px;line-height:1.28;font-variant-numeric:lining-nums tabular-nums}
+ #hud .vitals #healthBar{height:12px}
+ #hud .vitals #vigor{height:7px}
+ #hud .vitals #clockLine{font-size:11px;color:#99bebd}
+ /* Mote and the suit dial stack in the lower-left corner, the suit dial on top. */
+ #hud #moteDock{position:fixed;left:clamp(16px,2.1vw,36px);bottom:clamp(16px,2.1vw,36px);width:238px;display:flex;flex-direction:column;align-items:stretch;gap:8px;pointer-events:none}
+ #hud #moteBtn{width:100%;margin:0;padding:7px 16px 7px 7px;pointer-events:auto}
+ #hud #moteBtn img{width:46px;height:46px;border:2px solid #dfbf82}
+ #hud #moteBtn #buddyLine{font-size:13px}
+ #hud .top .right{width:auto;max-width:28vw;padding:12px 16px}
+ #hud .top .right #goal{font-size:clamp(16px,1.35vw,23px)}
+ #hud #zone{font-size:11px}
+ #hud #count{margin-top:5px;font-size:12px}
+ #hud #rigDial:not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:40px;padding:5px 12px 5px 10px;pointer-events:auto}
+ #hud #rigDial #rigName{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+ #hud #courseRibbon:not([hidden]){display:block;position:absolute;left:50%;transform:translateX(-50%);top:3px;width:clamp(220px,calc(100vw - 2*(clamp(16px,2.1vw,36px) + max(clamp(271px,22vw,330px),28vw)) - 24px),400px);height:58px}
+ #fpsMeter{top:auto;bottom:4px;max-width:53vw;text-align:center;white-space:normal;font-size:11px;padding:2px 6px}
+ #hud #prompt{margin-bottom:54px}
+ #hud #survey{top:var(--railEnd,248px)}
+}
+@media(max-width:1040px){#hud #bindings{display:none}}
+@media(max-width:860px){#hud #fpsMeter{top:auto;bottom:1px;font-size:10px;max-width:96vw;white-space:normal}}
+.hc #hud .vitals,.hc #hud .top .right{background:#04111c;border-color:#fff1c8}
+</style><link rel="stylesheet" href="instruments.css"><link rel="stylesheet" href="quest.css"><link rel="stylesheet" href="tunnels.css"><link rel="stylesheet" href="currents.css"><link rel="stylesheet" href="shield.css"><link rel="stylesheet" href="ocean-ui.css"></head>
+<body><div id="boot" role="status" aria-live="polite" aria-busy="true"><img src="fluke.svg" alt="" width="64" height="53"><h2>Beluga’s <em>Longing</em></h2><div class="rail"><i id="bootBar"></i></div><p id="bootText">Preparing the deep</p><p class="tip" id="bootTip"></p></div><div id="loadGate" hidden role="status" aria-live="polite" aria-busy="false"><img src="fluke.svg" alt="" width="64" height="53"><h2>Beluga’s <em>Longing</em></h2><div class="rail"><i id="loadBar"></i></div><p id="loadText">Loading the sea…</p></div><script>(function(){var de=window.__lang==="de";var t=de?["Drücke P für ein Echo – Verborgenes antwortet.","Mote holt Perlen, die du nicht erreichst.","Steig zum Atmen auf, bevor die Dunkelheit dich einholt.","Messing ist Bergegut. Bergegut wird zu Stärke."]:["Press P to send an echo; hidden things answer.","Mote can fetch pearls you cannot reach.","Rise to the surface to breathe before the dark does.","Brass is salvage. Salvage becomes strength."];var e=document.getElementById("bootTip");if(e)e.textContent=t[Math.floor(Math.random()*t.length)];var x=document.getElementById("bootText");if(x&&de)x.textContent="Das Tief wird vorbereitet"})()</script><noscript><p style="padding:2em;color:#f1e3c0;font:18px 'Cormorant Garamond',Georgia,serif">Beluga’s Longing needs JavaScript enabled. · Beluga’s Longing benötigt aktiviertes JavaScript.</p></noscript><canvas id="world" aria-label="Beluga’s Longing 3D game"></canvas><canvas id="geometry" aria-hidden="true" hidden></canvas><canvas id="optics" aria-hidden="true" hidden></canvas><div id="airDanger" aria-hidden="true" hidden></div>
+<div id="hud"><output id="fpsMeter" hidden></output><div class="top"><div class="leftcol"><div class="box vitals"><div class="dive-instrument" id="instrument" aria-hidden="true">
+<svg viewBox="0 0 110 110" fill="none">
+ <circle cx="55" cy="55" r="52" stroke="#997e52" fill="#051c28"/>
+ <circle cx="55" cy="55" r="49" stroke="#d7bb79" stroke-width="2" stroke-dasharray="1 5.414"/>
+ <g transform="rotate(135 55 55)">
+ <circle cx="55" cy="55" r="42" stroke="#35454a" stroke-dasharray="75 25" pathLength="100" stroke-width="7"/>
+ <circle id="healthArc" cx="55" cy="55" r="42" stroke="#ffe0a2" stroke-width="7" stroke-dasharray="75 25" pathLength="100"/>
+ <circle cx="55" cy="55" r="33" stroke="#163e47" stroke-width="4" stroke-dasharray="75 25" pathLength="100"/>
+ <circle id="airArc" cx="55" cy="55" r="33" stroke="#80e4d2" stroke-width="4" stroke-dasharray="75 25" pathLength="100"/>
+ </g>
+ <path d="M37 87q11 -2 18 7q7 -9 18 -7q-8 9 -18 10q-10 -1 -18 -10" fill="#d6b376"/>
+ <path d="M20 88L12 94M90 88L98 94M52 11L55 7L58 11" stroke="#efd299"/>
+ <g id="healthTicks" stroke="#061820" stroke-width="2"></g>
+</svg><strong id="airNumber"></strong><small>O₂</small></div><div class="vital-title"><div class="label">Sola</div><div id="rankLine"></div></div><div id="xpTrack" aria-hidden="true"><i></i></div><div id="shieldBar" role="progressbar" aria-label="Shield" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4" data-state="up" data-guard="false"><i></i></div><div class="health-label"><span>Health</span><span id="healthValue"></span></div><div class="health-bar" id="healthBar" role="progressbar" aria-label="Health" aria-valuemin="0"><i></i></div><div class="health-label"><span>Stamina</span><span id="staminaValue">100%</span></div><div id="vigor" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="dive-readings"><span id="depthLine"></span><span id="airLine"></span><span id="airDial" aria-hidden="true"><i></i></span><button id="reserveAir" type="button" hidden>Air Pearl</button><span id="clockLine"></span></div><div id="moteDock"><button type="button" id="rigDial" aria-keyshortcuts="Q" hidden><svg viewBox="0 0 40 28" width="36" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path id="rigShape"/></svg><span id="rigName"></span><kbd>Q</kbd></button><button id="moteBtn" type="button" aria-keyshortcuts="G"><img id="moteImage" src="mote.webp" alt=""><span><strong id="moteState">Mote</strong><span id="buddyLine"></span></span><kbd>G</kbd></button></div><div role="status" id="threatLine" hidden style="color:#ffc08b"></div><div id="chargeMeter" hidden><div id="chargeStatus">Charging</div><progress aria-label="Shot charge" id="chargeFill" value="0" max="1"></progress></div></div><div id="leftRail"><div id="abilityBar" role="group" aria-label="Abilities" hidden></div><div id="powerLine" hidden></div><span id="sprintTag" hidden>Sprint</span><span id="guardTag" hidden>Guard up</span></div></div><div class="pilot-compass" aria-hidden="true" id="courseRibbon"><div id="headingTape"><div id="tapeTrack"></div><div id="tapeThreats" aria-hidden="true"></div><i id="tapeMark"></i><span id="courseDiamond" hidden>◆</span></div><div id="headingRow"><strong id="headingValue">000°</strong><span id="headingName">N</span><span id="courseDistance" hidden></span></div></div>
+<div class="box right"><div class="label" id="zone"></div><div id="count"></div><div id="goal"></div><div id="direction"></div><div id="rescues"></div></div></div><aside id="questBadge" role="status" aria-live="polite" aria-label="Tracked quest" hidden><div class="qb-body"><small id="qbKind"></small><strong id="qbTitle"></strong><span class="qb-detail" id="qbDetail"></span></div><div class="qb-nav"><i class="qb-arrow" id="qbArrow" aria-hidden="true">▲</i><b class="qb-dist" id="qbDist"></b></div><em class="qb-more" id="qbMore" hidden></em></aside><div id="dangerStrip" role="alert" hidden data-beat="0"><i aria-hidden="true">!</i><b id="dangerText"></b></div><button type="button" id="tutorialSkip" hidden>Skip tutorial</button><div class="box" id="prompt"></div><section id="survey" class="box" hidden><div class="label" id="surveyHead"><span id="surveyTitle">Map</span><small id="surveyKind"></small></div><canvas id="surveyCanvas" width="300" height="202" aria-label="Survey and world map"></canvas><div id="surveyLegend"></div></section><div class="bottom"><span id="bindings" hidden>WASD · Swim　 Space / C · Rise / Dive　 E · Use　 F · Attack</span><button id="packToggle" aria-keyshortcuts="I"><span id="packLabel">Pack</span><kbd>I</kbd></button></div></div>
+<div class="box" id="toast" role="status" style="opacity:0"></div><div class="box" id="coach" role="status" aria-live="polite" hidden></div><div id="feel" aria-hidden="true"><i id="feelRing"></i></div><div id="cinema" role="status"><i class="bar top"></i><i class="bar bottom"></i><div class="plate"><small id="cinemaKicker"></small><h2 id="cinemaTitle"></h2><p id="cinemaLine"></p></div><span id="cinemaSkip"></span></div>
+<div class="touch">
+ <div id="helm" role="group" aria-label="Swim direction. Drag farther to swim faster."><span aria-hidden="true">▲</span><i id="helmThumb"></i></div>
+ <section class="swim-actions" aria-label="Swim controls">
+  <div id="toolTray" hidden><button data-key="KeyP">Echo</button><button data-key="KeyL">Lock</button><button data-key="KeyM">Map</button><button data-key="KeyN">Journal</button><button data-key="KeyI">Pack</button><button data-key="KeyQ">Suit</button><button data-key="KeyR">Boost</button><button data-key="KeyH">Face goal</button><button data-key="Tab">Face target</button><button data-key="KeyZ">Look left</button><button data-key="KeyX">Look right</button><button id="touchPause">Pause</button></div>
+  <div class="swim-grid"><button data-key="Space">Rise</button><button data-key="KeyC">Dive</button><button data-key="ShiftLeft">Dodge</button><button id="guardBtn" type="button">Raise shield</button><button data-key="KeyE">Use</button><button data-key="KeyF">Fire</button><button id="helmTools" aria-expanded="false" aria-controls="toolTray">Tools</button></div>
+ </section>
+</div>
+<dialog id="guideBook"></dialog><div id="screen"><div id="plankton"></div><div class="card"><div class="titlemark" aria-label="Beluga tail crest" role="img"><span class="fluke"></span></div><div class="tag" id="tag">The sunken underworld</div><h1 id="title">Beluga’s <em>Longing</em></h1><svg id="ornament" viewBox="0 0 360 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 22H133l6-4 6 4-6 4-6-4m226 0H227l-6-4-6 4 6 4 6-4"/><path d="M180 37C177 17 157 32 148 6Q167 6 180 18Q193 6 212 6C203 32 183 17 180 37Z" fill="currentColor"/><path d="M156 30Q180 51 204 30M180 2l3 4-3 4-3-4Z"/></svg><p id="subtitle">The Lowmarket is under lockdown. The wardens control the air lines and decide who counts as prey. Follow the air lines through six sectors, free the captives, and bring down the Directorate.</p><section id="pauseGoal" hidden><div class="label">Current objective</div><div id="pauseGoalText"></div><div id="pauseGoalContext"></div></section><p id="voyageSummary" hidden></p><div class="actions"><button class="primary" id="play">Enter the Lowmarket</button><button id="continue" type="button" hidden>Continue campaign</button><button id="logBtn" type="button" hidden>Journal</button><button id="guideBtn" type="button" hidden>Help</button><button id="tutorialBtn" type="button" hidden>Replay tutorial</button><button class="ghost" id="regen" type="button">Generate surrounding world</button><button id="choir">The Lost Choir</button><button id="snapshots">Save snapshots</button><button id="controls" hidden>How to play</button><button id="options" type="button">Settings</button><button id="home">Back to Title Menu</button></div></div></div>
+<dialog id="pack" aria-labelledby="packTitle">
+ <header class="dlg-head"><div class="dlg-title"><h2 id="packTitle">Sola’s pack</h2><output id="packSummary"></output></div><button type="button" id="packJournal" class="sm">Journal</button><span class="chip pearl-count" id="packPearls"></span><form method="dialog"><button class="icon-btn" aria-label="Close pack">×</button></form></header>
+ <div class="xp-bar" aria-hidden="true"><i id="packXpFill"></i></div>
+ <div class="tabs" role="tablist" aria-label="Pack sections"><button type="button" role="tab" id="tabSupplies" data-tab="supplies" aria-selected="true" aria-controls="panelSupplies">Supplies</button><button type="button" role="tab" id="tabGear" data-tab="gear" aria-selected="false" aria-controls="panelGear">Gear</button><button type="button" role="tab" id="tabSkills" data-tab="skills" aria-selected="false" aria-controls="panelSkills">Skills</button></div>
+ <div class="pack-body" id="packBody" data-tab="supplies">
+ <div class="pack-panels">
+  <section id="panelSupplies" role="tabpanel" aria-labelledby="tabSupplies"><div id="supplies" class="slot-grid"></div><h3>Salvage</h3><div id="packOre" class="ore-row"></div></section>
+  <section id="panelGear" role="tabpanel" aria-labelledby="tabGear" hidden><h3>Suits</h3><div id="suitSlots" class="slot-grid"></div><div id="gearLinks" class="pack-links"><button id="forgeBtn" type="button">Tide forge</button></div></section>
+  <section id="panelSkills" role="tabpanel" aria-labelledby="tabSkills" hidden><div class="sk-talents"><h3>Permanent upgrades</h3><div id="talents" class="slot-grid"></div></div><div id="skillPane" class="pack-skills"><h3>Skill tree</h3><div id="skillTree" class="skills"></div><div id="skillFoot" class="sk-foot"></div></div></section>
+ </div>
+ <div class="item-inspector" id="itemInspector" data-idle="false" aria-live="polite"><span class="insp-glyph" id="itemGlyph"></span><div class="insp-text"><strong id="itemName"></strong><p id="itemDescription"></p></div><button id="itemAction" type="button" class="primary"></button></div>
+ </div>
+</dialog>
+<dialog id="journal"><div class="journal-head"><h2>Voyage journal</h2><button id="closeJournal" class="sm" aria-label="Close records">Close</button></div><div id="journalBody"></div></dialog>
+<dialog id="settings"><form method="dialog"><header id="settingsHead"><h2>Settings</h2><button type="submit" value="x" id="closeSettings" class="icon-btn" aria-label="Close">×</button></header>
+ <label>Language <select id="language"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select></label>
+ <label>Master volume <input id="volume" type="range" min="0" max="100" step="5"></label>
+ <label>Music volume <input id="musicVolume" type="range" min="0" max="100" step="5"></label>
+ <label>Effects volume <input id="sfxVolume" type="range" min="0" max="100" step="5"></label>
+ <label>Ambience volume <input id="ambVolume" type="range" min="0" max="100" step="5"></label>
+ <label>View distance <select id="viewRange"><option value="500">500 m</option><option value="750">750 m</option><option value="1000">1,000 m</option><option value="1500">1,500 m</option><option value="1800">1,800 m</option><option value="2000">2,000 m</option><option value="3000">3,000 m</option><option value="3600">3,600 m</option></select></label>
+ <output id="renderPath" aria-live="polite"></output><label>Rendering <select id="quality"><option value="balanced">Balanced</option><option value="fast">Performance</option><option value="sharp">High detail</option></select></label>
+ <label>Desktop HUD <select id="hudScale"><option value="small">Compact</option><option value="normal">Standard</option><option value="large">Large</option></select></label>
+ <label><input id="quiet" type="checkbox"> Fewer HUD labels</label>
+ <label><input id="motion" type="checkbox"> Reduce camera motion and hit flashes</label>
+ <label><input id="mouseLook" type="checkbox"> Mouse look</label>
+ <label>Mouse sensitivity <input id="mouseSens" type="range" min="30" max="250" step="10"></label>
+ <label><input id="contrast" type="checkbox"> High-contrast HUD</label>
+ <label>Difficulty <select id="difficulty"><option value="easy">Easy · Forgiving</option><option value="medium" selected>Medium · Balanced</option><option value="hard">Hard · Punishing</option></select></label>
+ <label><input id="blood" type="checkbox"> Show blood effects</label>
+ <label><input id="threats" type="checkbox"> Threat warnings</label>
+ <label><input id="damageNumbers" type="checkbox"> Damage numbers</label>
+ <label><input id="effects" type="checkbox"> Visual effects</label>
+ <label><input id="showFps" type="checkbox"> Show frame rate</label>
+ <label><input id="skipTutorial" type="checkbox"> Skip the tutorial in new voyages</label>
+ <details id="keyGuide"><summary>Controls</summary>
+  <p>Gamepad · The left stick swims and the right stick looks around. Press the right stick to turn toward your target (or objective). LB dives, RB rises, RT fires, LT locks on. A interacts, B dodges, X sends an echo, Y changes rig. D-pad: up Mote, down pack, left map, right cycles targets. Start pauses, Select opens the journal. In menus use the D-pad, A and B.</p>
+  <p>↑ ↓ Navigate · ← → Adjust · Enter Select</p>
+  <p class="touch-help">Drag the left pad to swim. Use a second finger to rise, dive, or fire. Open Tools for sonar, the map, your pack, and the journal.</p>
+  <dl>
+   <div><dt><kbd>W A S D</kbd> / Arrow keys</dt><dd>Swim</dd></div>
+   <div><dt><kbd>Space</kbd> / <kbd>C</kbd></dt><dd>Rise / dive</dd></div>
+   <div><dt><kbd>F</kbd> / Left click</dt><dd>Fire; hold to charge Tide shots</dd></div>
+   <div><dt><kbd>G</kbd></dt><dd>Mote and his upgrades</dd></div>
+   <div><dt><kbd>I</kbd></dt><dd>Pack and skills</dd></div>
+   <div><dt><kbd>Shift</kbd></dt><dd>Sprint outside fights / barrel roll in fights</dd></div>
+   <div><dt><kbd>K</kbd> / <kbd>LB</kbd></dt><dd>Hold to raise your shield (the right mouse button works too once the mouse is captured)</dd></div>
+   <div><dt><kbd>R</kbd></dt><dd>Swim boost</dd></div>
+   <div><dt><kbd>Q</kbd> / <kbd>E</kbd></dt><dd>Change suit / interact</dd></div>
+   <div><dt><kbd>H</kbd> / <kbd>V</kbd></dt><dd>Face objective / reset north</dd></div>
+   <div><dt><kbd>Tab</kbd> / Middle click</dt><dd>Turn toward target</dd></div>
+   <div><dt><kbd>Mouse</kbd></dt><dd>Look around (click to capture, Esc releases)</dd></div>
+   <div><dt><kbd>L</kbd> / Right-drag</dt><dd>Lock a visible target within 200 m / look around</dd></div>
+   <div><dt><kbd>T</kbd></dt><dd>Tail whip</dd></div>
+   <div><dt><kbd>M</kbd> / <kbd>N</kbd></dt><dd>Local and world map / voyage journal</dd></div>
+   <div><dt><kbd>P</kbd></dt><dd>Send an echo, then follow what answers from the journal.</dd></div>
+   <div><dt><kbd>B</kbd> / <kbd>Esc</kbd></dt><dd>Mute sound / pause</dd></div>
+  </dl>
+ </details>
+ <button class="primary" value="close">Done</button>
+ </form></dialog>
+<script src="src/rig.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/quest.js"></script>
+<script src="src/story.js"></script>
+<script src="src/glyphs.js"></script>
+<script src="src/world.js"></script>
+<script src="src/ocean.js"></script>
+<script src="src/crossing.js"></script>
+<script src="src/fauna.js"></script>
+<script src="src/biomes.js"></script>
+<script src="src/biomefauna.js"></script>
+<script src="src/foundry.js"></script>
+<script src="src/legacy.js"></script>
+<script src="src/growth.js"></script>
+<script src="src/session.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/sfx-dsp.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/sfx-combat.js"></script>
+<script src="src/sfx-enemies.js"></script><script src="src/sfx-world.js"></script><script src="src/sfx-world-tick.js"></script>
+<script src="src/score.js"></script>
+<script src="src/music.js"></script>
+<script src="src/input.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/tactics.js"></script>
+<script src="src/volley.js"></script>
+<script src="src/gore.js"></script>
+<script src="src/combat.js"></script>
+<script src="src/water-effects.js"></script>
+<script src="src/currents.js"></script>
+<script src="src/cover.js"></script>
+<script src="src/shoals.js"></script>
+<script src="src/surface.js"></script>
+<script src="src/giants.js"></script>
+<script src="src/tunnels.js"></script>
+<script src="src/hazards.js"></script>
+<script src="src/vessels.js"></script>
+<script src="src/travel.js"></script>
+<script src="src/weapons.js"></script>
+<script src="src/suits.js"></script>
+<script src="src/heat.js"></script>
+<script src="src/guardians.js"></script>
+<script src="src/persistence.js"></script>
+<script src="src/campaign.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/textures.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/vfx.js"></script>
+<script src="src/scenery.js"></script>
+<script src="src/lights.js"></script>
+<script src="src/water.js"></script>
+<script src="src/actors.js"></script>
+<script src="src/suitgear.js"></script>
+<script src="src/presentation.js"></script>
+<script src="src/feel.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/shield.js"></script>
+<script src="src/echo.js"></script>
+<script src="src/trial.js"></script>
+<script src="src/setpieces.js"></script><script src="src/setpieces-s1.js"></script><script src="src/setpieces-s2.js"></script><script src="src/setpieces-s3.js"></script><script src="src/setpieces-s4.js"></script><script src="src/setpieces-s5.js"></script>
+<script src="src/loop.js"></script>
+<script src="abyss.js"></script><script src="choir.js"></script><script src="src/companion.js"></script><script src="mote.js"></script><script src="src/sfx-sola.js"></script><script src="src/cheat.js"></script><script>initLanguage();enableRenderer();generateDistrict();reset();overlay('menu');resize();if(seedFromUrl>0)previewOcean();requestAnimationFrame(frame);__boot.mark("scripts");requestAnimationFrame(function(){requestAnimationFrame(function(){__boot.mark("frame")})});
+</script>
+<script type="module">
+import {loadSola} from './src/assets.mjs';
+loadSola().then(installSola).catch(error=>console.warn('Using built-in Sola:',error)).finally(()=>__boot.mark('model'));
+</script>
+<script>
+// Offline cache. Only on HTTPS or loopback; failures never affect play.
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+ window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(error){console.warn('Offline cache unavailable:',error)})});
+}
+</script>
+</body></html>

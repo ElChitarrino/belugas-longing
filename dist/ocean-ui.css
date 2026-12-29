@@ -1,0 +1,118 @@
+/* Ocean UI (loads last): the one typeface, numeric readouts, the toast and coach in the tide-cut button family,
+   the ability chips and the left-cluster layout. Button paint lives in tide.css only; this sheet never paints a button. */
+
+/* ---- Cormorant Garamond, the game's single type family (fontsource, latin subset, SIL OFL) ----
+   Its x-height is small, so the faces are scaled 112% to read like the old fallback sizes at the same CSS px. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700 950;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 500;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600 950;font-display:swap;size-adjust:112%;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+
+/* Form controls and keycaps otherwise fall back to the system or monospace faces. */
+:where(kbd,code,samp,pre,input,textarea,select,output,option){font-family:'Cormorant Garamond',Georgia,serif}
+html{font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Cormorant's old-style figures suit prose; HUD, toast and keycap numbers read as lining figures. */
+#hud,#hud *,#toast,#coach{font-variant-numeric:lining-nums!important}
+/* (!important because several HUD rules use the font shorthand, which resets font-variant.)
+   Numbers that tick (depth, air, health, cooldowns, compass, XP, counts) use lining, fixed-width figures so they do not jitter. */
+#airNumber,.dive-instrument,#depthLine,#airLine,#clockLine,#healthValue,#staminaValue,#heatValue,#rankLine,#xpLine,
+#abilityBar em,#headingValue,#tapeTrack b,#courseDistance,.qb-dist,#count,#rescues,#direction,#fpsMeter,.stack-count,
+#poisonBadge b,#currentTag,#voltMeter,#packSummary,.pearl-count,.sk-points,.mote-card .now,#chargeStatus,kbd{
+ font-variant-numeric:lining-nums tabular-nums!important;
+}
+
+/* ---- Small HUD type: nothing that matters is set below 12 px, and small labels are at least semibold ---- */
+#hud .vital-title #rankLine{font-size:12px;font-weight:600}
+#hud .vitals .health-label{font-size:.78rem;font-weight:700}
+#hud .vitals .dive-readings{font-size:.86rem;font-weight:600}
+#hud #zone{font-size:12px;font-weight:700}
+#hud #count{font-size:13px}
+#hud #direction{font-weight:600}
+#tapeTrack .t b{font-size:12px;font-weight:700}
+#hud #powerLine,#hud #voltMeter{font-size:12.5px}
+#hud :is(#sprintTag,#guardTag,#coverBadge){font-size:12px}
+@media(min-width:861px) and (min-height:540px){
+ #hud .vitals #clockLine{font-size:12px}
+ .dive-instrument strong{font-size:19px;font-weight:700}
+ .dive-instrument small{font-size:12px;font-weight:700}
+ #hud #zone{font-size:12px}
+}
+
+/* ---- Keycaps: a small tide-cut tile with a brass hairline, shared by Mote (G), the suit dial (Q) and the Pack (I) ---- */
+#hud #moteBtn kbd,#hud #rigDial kbd,#hud #packToggle kbd{
+ display:inline-grid;place-items:center;flex:none;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;
+ font:700 13px/1 'Cormorant Garamond',Georgia,serif;color:#ffe2a6;text-shadow:none;
+ border:1px solid #d6bc8b99;border-radius:7px 2px 7px 2px;
+ background:linear-gradient(172deg,#0b2a37,#04141d);box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #03141e;
+}
+#hud #packToggle kbd{margin-left:2px}
+#hud #packToggle.points kbd{color:#fff4d8;border-color:#f6dd9f}
+
+/* ---- Toast and coach: the button glass, a rise-in for every new message and a gentle fade out ---- */
+#toast,#coach{
+ isolation:isolate;overflow:hidden;
+ border:1px solid #c8a56bcc;border-radius:var(--btn-radius,14px 4px 14px 4px);
+ background:radial-gradient(120% 140% at 100% 100%,#9ff3ff1a,transparent 46%),linear-gradient(172deg,#164452f2,#061c29f7);
+ box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #03141e8c,inset 0 0 0 2px var(--btn-hair,#a8efe42e),0 0 0 1px #04141d,0 10px 28px #00101a99;
+ color:#f4fbf8;text-shadow:0 1px 2px #00182499;
+}
+#toast{padding:9px 22px 11px;font:600 17px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;transition:opacity .45s ease}
+#toast::before,#coach::before{
+ content:'';position:absolute;z-index:-1;inset:1px;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(130% 82% at 26% -22%,#ffffff2e 0,#ffffff0d 54%,#ffffff00 56%),var(--btn-wave) 0 calc(100% - 3px)/48px 6px repeat-x;
+}
+#coach{padding:9px 18px 10px;font-size:15px;transition:opacity .45s ease}
+#coach b{font-size:12px}
+#coach.tutorial{border-color:#f0cf8acc}
+#coach.tutorial kbd{border-radius:7px 2px 7px 2px}
+#toast.rise{animation:tideRise .28s cubic-bezier(.2,.8,.25,1)}
+#coach.show{animation:tideRise .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes tideRise{from{opacity:0;translate:0 8px;filter:blur(3px)}to{translate:0 0;filter:blur(0)}}
+body.hc :is(#toast,#coach){background:#04111c;border:2px solid #fff4cd;box-shadow:none;text-shadow:none}
+body.hc :is(#toast,#coach)::before{display:none}
+@media(prefers-reduced-motion:reduce){#toast.rise,#coach.show{animation:none}#toast,#coach{transition:none}}
+
+/* ---- Ability chips: small tide-cut tiles; the cooldown sweep stays inside the cut ---- */
+#abilityBar .ab{
+ border-color:#a28b5599;border-radius:10px 3px 10px 3px;
+ background:radial-gradient(120% 140% at 100% 100%,#9ff3ff14,transparent 46%),linear-gradient(172deg,#123845f2,#04131ff5);
+ box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #06151d,inset 0 0 0 2px #a8efe41a,0 3px 9px #0007;
+}
+#abilityBar .ab kbd{border-radius:7px 2px 7px 2px}
+#abilityBar .ab b{font-weight:700}
+/* Larger chip type only where the rail has room; the narrow rail keeps the compact sizes so names do not truncate. */
+@media(min-width:861px) and (min-height:540px){
+ #abilityBar{gap:5px}
+ #abilityBar .ab{gap:0 6px;padding:4px 8px 4px 5px}
+ #abilityBar .ab kbd{min-width:20px;height:20px;font-size:12.5px}
+ #abilityBar .ab b{font-size:12.5px}
+ #abilityBar .ab em{font-size:12px;min-height:12px}
+}
+/* With no countdown the name centres on the keycap; the empty note row keeps the chip height steady. */
+#abilityBar .ab em{grid-column:2;grid-row:2}
+#abilityBar .ab:has(em:empty) b{grid-row:1/3;align-self:center}
+#abilityBar .ab[data-state=ready]{box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #06151d,inset 0 0 0 2px #f6dd9f26,0 0 9px #e8c97a55,0 3px 9px #0007}
+#abilityBar .ab[data-state=active]{box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #06151d,inset 0 0 0 2px #80e4d233,0 0 10px #80e4d288,0 3px 9px #0007}
+.hc #abilityBar .ab{box-shadow:none}
+
+/* ---- Left cluster (desktop): the ability rail hangs from the lower right of the vitals panel, clear of the round dive dial ---- */
+@media(min-width:861px) and (min-height:540px){
+ #hud .top .leftcol{width:clamp(271px,22vw,330px)}
+ #hud .top .leftcol>#leftRail{align-self:stretch;align-items:flex-end}
+ #hud .top .leftcol>#poisonBadge,#hud #leftRail>#coverBadge{align-self:flex-end}
+ #hud #leftRail #powerLine{text-align:right;border-left-width:1px;border-right:3px solid var(--brass)}
+ #hud #leftRail #abilityBar{justify-content:flex-end}
+}
+
+/* ---- Small round tags become tide-cut too ---- */
+#tunnelHint,#poisonBadge{border-radius:12px 4px 12px 4px}
+#currentTag{border-radius:7px 2px 7px 2px}
+#dangerStrip{border-radius:10px 3px 10px 3px}
+#dangerStrip i{border-radius:0;clip-path:var(--hex);width:20px;height:22px;font-weight:700}
+
+/* Volt charge meter sits between the suit dial and Mote inside #moteDock */
+#hud #moteDock #voltMeter{border-radius:14px 4px 14px 4px;border-left-width:1px;box-shadow:inset 0 0 0 1px #ffe36a22}
+#hud #moteDock #voltMeter #voltBar{flex:1;width:auto}

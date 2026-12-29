@@ -1,0 +1,18 @@
+/* Tunnel hint and poison badge (round 8). The poison badge sits in the left column under the vitals; the
+   tunnel hint is a quiet pill above the interaction prompt. Both follow the glass-and-brass look of tide.css. */
+#tunnelHint{position:absolute;left:50%;bottom:clamp(150px,22vh,210px);transform:translateX(-50%);z-index:3;padding:7px 18px;border:1px solid #8fb2a3aa;border-radius:999px;
+ background:linear-gradient(145deg,#0a1b22ee,#061218ee);color:#d7ece4;font:600 clamp(12px,1.05vw,15px)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;box-shadow:0 3px 18px #02080c88;pointer-events:none;
+ animation:tunnelHintPulse 2.6s ease-in-out infinite}
+#tunnelHint[hidden]{display:none}
+#poisonBadge{display:flex;align-items:center;gap:7px;margin-top:6px;padding:5px 10px 5px 7px;width:max-content;max-width:100%;border:1px solid #6fb65a99;border-radius:999px;
+ background:linear-gradient(145deg,#12261aee,#0a170fe8);color:#c8f0b0;font:600 12px/1 'Cormorant Garamond',Georgia,serif;box-shadow:0 2px 10px #06140a66}
+#poisonBadge[hidden]{display:none}
+#poisonBadge svg{width:16px;height:20px;flex:none;fill:#8fe06a;filter:drop-shadow(0 0 4px #5fc83a88)}
+#poisonBadge b{font-variant-numeric:lining-nums tabular-nums;min-width:2.2em;text-align:right;color:#e4ffcc}
+#poisonBadge i{display:block;width:44px;height:5px;border-radius:3px;background:#1d3a22;overflow:hidden}
+#poisonBadge i::after{content:"";display:block;height:100%;width:var(--poison,100%);background:linear-gradient(90deg,#4aa63a,#a6ee6a)}
+#poisonBadge.pulse{animation:poisonPulse 1.2s ease-in-out infinite}
+.rm #tunnelHint,.rm #poisonBadge.pulse{animation:none}
+@keyframes tunnelHintPulse{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes poisonPulse{0%,100%{box-shadow:0 2px 10px #06140a66}50%{box-shadow:0 0 16px #6fe04aaa}}
+@media (prefers-reduced-motion:reduce){#tunnelHint,#poisonBadge.pulse{animation:none}}

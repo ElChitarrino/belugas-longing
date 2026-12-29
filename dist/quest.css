@@ -1,0 +1,130 @@
+/* Quest badge: the permanently visible tracker on the right edge (below the info box,
+   clear of the left vitals cluster and the bottom bar), plus small story/tutorial UI rules. */
+#questBadge{position:fixed;right:clamp(14px,2.1vw,36px);top:50%;z-index:5;width:clamp(200px,17vw,262px);max-width:34vw;transform:translateY(-50%);
+ display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:9px 13px 10px 15px;color:#eaf6f2;pointer-events:none;
+ background:linear-gradient(115deg,#11323aef,#04131ff2 83%);border:1px solid #a2824c8a;border-right:3px solid #d8b678;border-radius:5px 3px 3px 5px;
+ box-shadow:inset 0 0 0 2px #06151d,0 6px 19px #01081166;font-family:'Cormorant Garamond',Georgia,serif;transition:opacity .35s,border-color .35s}
+#questBadge[hidden]{display:none}
+#questBadge:before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--qb-accent,#6fe8ff);box-shadow:0 0 10px var(--qb-accent,#6fe8ff)}
+#questBadge .qb-body{min-width:0}
+#questBadge small{display:block;font:700 11px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--qb-accent,#6fe8ff)}
+#questBadge strong{display:block;margin-top:1px;font:600 14px/1.25 'Cormorant Garamond',Georgia,serif;color:#fff1cf;overflow-wrap:anywhere}
+#questBadge .qb-detail{display:block;margin-top:2px;font:500 12px/1.3 'Cormorant Garamond',Georgia,serif;color:#b9d3d3;overflow-wrap:anywhere}
+#questBadge .qb-nav{display:grid;justify-items:center;gap:1px;min-width:46px;font-variant-numeric:lining-nums tabular-nums}
+#questBadge .qb-arrow{display:block;width:26px;height:26px;font-size:18px;line-height:26px;text-align:center;color:var(--qb-accent,#6fe8ff);text-shadow:0 0 8px var(--qb-accent,#6fe8ff);transition:transform .12s linear}
+#questBadge .qb-dist{font:700 12px/1.1 'Cormorant Garamond',Georgia,serif;color:#ffe3a6;white-space:nowrap}
+#questBadge .qb-more{position:absolute;right:8px;top:-9px;padding:1px 7px;border-radius:9px;font:700 11px/1.5 'Cormorant Garamond',Georgia,serif;color:#06151d;background:#d8b678}
+#questBadge .qb-more[hidden]{display:none}
+#questBadge[data-kind=mote]{--qb-accent:#8defef}
+#questBadge[data-kind=pearls]{--qb-accent:#ffd35c}
+#questBadge[data-kind=rescue],#questBadge[data-kind=escort]{--qb-accent:#ffb08a}
+#questBadge[data-kind=race]{--qb-accent:#c7b6ff}
+#questBadge[data-kind=tutorial]{--qb-accent:#ffd98a}
+#questBadge[data-kind=echo]{--qb-accent:#8ff0d0}
+body.quiet #questBadge .qb-detail{display:none}
+body.hc #questBadge{background:#04111c;border-color:#fff1c8}
+body.hc #questBadge .qb-detail{color:#fff}
+#questBadge.enter{animation:qbEnter .6s cubic-bezier(.2,.8,.25,1) both}
+#questBadge.pulse{animation:qbPulse .9s ease-out both}
+@keyframes qbEnter{0%{opacity:0;transform:translate(120%,-50%)}100%{opacity:1;transform:translate(0,-50%)}}
+@keyframes qbPulse{0%{box-shadow:inset 0 0 0 2px #06151d,0 0 0 0 #ffe3a6aa}60%{box-shadow:inset 0 0 0 2px #06151d,0 0 22px 6px #ffe3a655}100%{box-shadow:inset 0 0 0 2px #06151d,0 6px 19px #01081166}}
+#questBadge.calm.enter,#questBadge.calm.pulse{animation:none}
+@media(prefers-reduced-motion:reduce){#questBadge.enter,#questBadge.pulse{animation:none}}
+body[data-cinema=on] #questBadge,body[data-cinema=still] #questBadge{opacity:0}
+@media(max-width:860px){#questBadge{top:auto;bottom:40%;width:170px;transform:none}#questBadge .qb-detail{display:none}}
+@media(max-height:560px){#questBadge{top:auto;bottom:26%;transform:none}}
+/* Mote is found during the first sector: until then his HUD button and pack entry stay hidden. */
+body[data-mote=absent] #moteBtn,body[data-mote=absent] #hud #moteBtn,body[data-mote=absent] #journalMote{display:none!important}
+/* Tutorial controls. */
+#tutorialSkip{position:fixed;right:clamp(14px,2.1vw,36px);bottom:calc(clamp(14px,2.1vw,36px) + 52px);z-index:6;padding:7px 14px;border:1px solid #c8a56b85;border-radius:3px;
+ background:linear-gradient(160deg,#173b46ed,#071d29f7);color:#f4ebd5;font:600 12px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;cursor:pointer;pointer-events:auto}
+#tutorialSkip[hidden]{display:none}
+/* Touch: the swim buttons fill the bottom right, so Skip moves to the left edge above the helm and the lesson badge (it duplicates the objective panel) steps aside. */
+@media(pointer:coarse){#tutorialSkip{right:auto;bottom:auto;left:clamp(14px,2.1vw,36px);top:calc(50% + 12px);min-height:40px}#questBadge[data-kind=tutorial]{display:none}}
+/* Landscape phones: the coach box keeps to the strip between the helm and the swim buttons. */
+@media(pointer:coarse) and (min-aspect-ratio:1/1){body #coach.tutorial{left:calc(130px + 1vw);transform:none;bottom:12px;text-align:left;max-width:max(260px,calc(100vw - 460px))}}
+#tutorialSkip:hover,#tutorialSkip:focus-visible{border-color:#f5dc9e;color:#fff4d8;box-shadow:0 0 14px #b9925550}
+#coach.tutorial{max-width:min(660px,92vw);border-color:#f0cf8a99}
+#coach.tutorial i{display:block;margin-top:3px;font:500 12px/1.3 'Cormorant Garamond',Georgia,serif;font-style:normal;color:#a9d6d5}
+#coach.tutorial kbd{display:inline-block;padding:0 6px;border:1px solid #bca879;border-radius:3px;color:#ffe3a6;font:700 12px/1.5 'Cormorant Garamond',Georgia,serif}
+/* The coach box never sits on top of the pause menu or a cinematic card. */
+body[data-screen]:not([data-screen=play]) #coach.show,body:is([data-cinema=on],[data-cinema=still]) #coach.show{opacity:0;visibility:hidden}
+/* Announcements (echo ping, pickups) and the coach box never overlap: while a coach hint shows, the toast sits near the top
+   (where it already sits on narrow screens) instead of in the bottom strip the coach box uses. */
+body:has(#coach.show) #toast{top:24%;bottom:auto}
+/* Short screens (phones in landscape, small windows): the objective panel keeps the goal and the direction only,
+   and the pause menu drops its big title and lays the buttons out in two columns so it fits without much scrolling. */
+@media(max-height:500px){
+ body #hud .top .right{padding:6px 10px;min-width:0;max-width:36vw}
+ body #hud .top .right :is(#zone,#count,#rescues){display:none}
+ body #hud .top .right #goal{margin:0;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ body #hud .top .right #direction{margin-top:2px;font-size:11px}
+ body[data-screen=pause] #screen .card{padding:1vh 4vw 1vh 6vw;max-width:min(100%,520px)}
+ body[data-screen=pause] #title{font-size:26px}
+ body[data-screen=pause] #ornament{display:none}
+ body[data-screen=pause] #pauseGoal{padding:4px 12px;margin:4px 0}
+ body[data-screen=pause] #screen .actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body[data-screen=pause] #screen .actions>.primary,body[data-screen=pause] #screen .actions>#home{grid-column:1/-1}
+ body[data-screen=pause] #screen .actions button{min-height:34px;margin:0;padding-top:3px;padding-bottom:3px;font-size:1rem}
+}
+/* Narrow windows: the objective panel stops short of the heading ribbon (about 160 px wide, centred) instead of covering its distance chip. */
+@media(min-width:620px) and (max-width:860px){body #hud .top .right{max-width:calc(50vw - 92px)}}
+
+/* ---- Centre lanes (2026-12-28 HUD pass) ----
+   The toast, the coach box and the interaction prompt share the centre column, between the vitals panel on the left and
+   the objective panel on the right. Boxes are as wide as their text (a bare left:50% shrinks them to half the screen),
+   keep clear of both side panels on narrow windows, and sit in separate bands: prompt lowest, coach above it,
+   toast in the coach band (it moves to the top band while a coach hint shows). */
+#toast,#coach{width:max-content}
+#coach{bottom:max(calc(12% + 70px),214px)}
+@media(min-width:900px){#toast{bottom:max(14%,214px)}}
+@media(max-width:1280px){#toast,#coach{max-width:max(280px,calc(100vw - 2*372px))}#coach.tutorial{max-width:max(280px,calc(100vw - 2*372px))}}
+/* Touch, landscape: the helm (left) and the swim buttons (right) own the bottom corners and the quest badge would sit
+   behind them. Messages use the strip between them, the toast the top band between the two panels. */
+@media(pointer:coarse){#questBadge{display:none}}
+@media(pointer:coarse) and (min-aspect-ratio:1/1) and (max-height:520px){
+ body :is(#toast,#coach){font-size:13px;line-height:1.3;padding:6px 11px}
+ body #toast{top:72px;bottom:auto;max-width:max(220px,calc(100vw - 2*(232px + max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))))}
+ body:has(#coach.show) #toast{top:72px}
+ body #coach:not(.tutorial){left:calc(130px + 1vw + env(safe-area-inset-left,0px));transform:none;bottom:96px;text-align:left;max-width:max(200px,calc(100vw - 490px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+ body #coach.tutorial{bottom:96px;left:calc(130px + 1vw + env(safe-area-inset-left,0px));max-width:max(200px,calc(100vw - 490px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+ #hud #prompt{align-self:flex-start;margin-left:calc(130px + 1vw);margin-bottom:12px;max-width:max(200px,calc(100vw - 490px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));text-align:left}
+}
+/* Touch, portrait: the helm and the swim buttons fill the bottom 150 px. */
+@media(pointer:coarse) and (max-aspect-ratio:1/1){
+ #hud #prompt{margin-bottom:152px}
+ body #toast,body:has(#coach.show) #toast{top:max(24%,calc(200px + env(safe-area-inset-top,0px)))}
+ #coach{bottom:max(calc(12% + 70px),calc(214px + env(safe-area-inset-bottom,0px)))}
+}
+/* Small type: nothing in the HUD is set below 11 px (index.html still sets 10 px for the rank line and the touch labels). */
+#hud .vital-title #rankLine{font-size:11px}
+@media(max-width:500px){#hud .vital-title #rankLine{font-size:11px}}
+@media(pointer:coarse){#hud .top .label{font-size:11px}#helm span{font-size:11px}}
+@media(max-width:860px){#hud #fpsMeter{font-size:11px}}
+/* Large HUD (zoom 1.15 on the panels): the heading ribbon shrinks with them, otherwise it runs under both. */
+@media(min-width:861px) and (min-height:610px){
+ body[data-scale=large] #hud #courseRibbon:not([hidden]){width:clamp(150px,calc((100vw - 2*(clamp(16px,2.1vw,36px) + max(clamp(271px,22vw,330px),28vw)))/1.15 - 70px),400px)}
+}
+/* Below 1100 px there is no room for the 1.15 zoom next to a centred toast and the ribbon: Large behaves like Standard. */
+@media(max-width:1099px){body[data-scale=large] #hud{zoom:1}}
+/* Notches and rounded corners (viewport-fit=cover): the HUD padding, the tutorial Skip and the quest badge keep clear of every inset, not only the top one on touch screens. */
+@media(max-width:860px),(max-height:539px){#hud{padding:max(clamp(14px,3vw,34px),env(safe-area-inset-top,0px)) max(clamp(14px,3vw,34px),env(safe-area-inset-right,0px)) max(clamp(14px,3vw,34px),env(safe-area-inset-bottom,0px)) max(clamp(14px,3vw,34px),env(safe-area-inset-left,0px))}}
+@media(min-width:861px) and (min-height:540px){#hud{padding:max(clamp(16px,2.1vw,36px),env(safe-area-inset-top,0px)) max(clamp(16px,2.1vw,36px),env(safe-area-inset-right,0px)) max(clamp(16px,2.1vw,36px),env(safe-area-inset-bottom,0px)) max(clamp(16px,2.1vw,36px),env(safe-area-inset-left,0px))}}
+@media(pointer:coarse){#hud{padding:max(9px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}#tutorialSkip{left:max(clamp(14px,2.1vw,36px),env(safe-area-inset-left,0px))}}
+#questBadge{right:max(clamp(14px,2.1vw,36px),env(safe-area-inset-right,0px))}
+@media(pointer:coarse){#hud #fpsMeter{bottom:max(0px,env(safe-area-inset-bottom,0px));line-height:1;padding:0 6px}}
+/* Narrow phones: the vitals panel is never wider than its column (it used to be 205 px in a 166 px column and ran under the
+   objective panel), and long German labels give up letter-spacing before they spill. */
+@media(max-width:430px){
+ #hud .vitals .health-label{letter-spacing:.02em;gap:4px}
+ #hud .vital-title #rankLine{letter-spacing:0}
+ #hud .vital-title{gap:2px 6px}
+}
+/* The ability bar hangs under the vitals panel and never makes the column wider than the panel (long German labels get an ellipsis). */
+#hud .leftcol #abilityBar{max-width:calc(49vw - 10px)}
+#hud .leftcol #abilityBar .ab{flex:0 1 auto;min-width:0}
+@media(min-width:861px) and (min-height:540px){#hud .leftcol #abilityBar{max-width:clamp(271px,22vw,330px)}}
+/* Touch buttons: long German labels ("Schild heben", "Ausweichen") wrap instead of spilling out of the button. */
+@media(pointer:coarse){.touch .swim-grid button,.touch #toolTray button{white-space:normal;line-height:1.1;overflow-wrap:anywhere}}
+/* Desktop windows under 520 px high (about 300% browser zoom): the repeated goal hint gives way to the objective panel. */
+@media(max-height:520px) and (pointer:fine){#coach:not(.tutorial){display:none}}
